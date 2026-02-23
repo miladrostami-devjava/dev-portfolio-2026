@@ -1,0 +1,130 @@
+select * from role;
+select * from user;
+select * from hostname;
+select * from account;
+select * from hibernate_sequence;
+select * from portfolio_category;
+select * from user_roles;
+
+DELETE FROM hostname WHERE id = 1;
+
+
+INSERT INTO role (name) VALUES ('ROLE_USER');
+INSERT INTO role (name) VALUES ('ROLE_MODERATOR');
+INSERT INTO role (name) VALUES ('ROLE_ADMIN');
+
+INSERT INTO hostname (enabled, name) VALUES (true, 'localhost');
+
+
+http://localhost:8080/swagger-ui.html
+
+/*    @Bean
+    public OpenAPI customOpenAPI() {
+        final String securitySchemeName = "bearerAuth";
+        final String description = "REST API documentation for Personal Website project.\n" +
+                "Admin panel requires JWT authentication (ROLE_ADMIN).\n" +
+                "Public endpoints: /, /login";
+
+        return new OpenAPI()
+                // Basic API information
+                .info(new Info()
+                        .title("Personal Website API")
+                        .version("1.0.0")
+                        .description(description)
+                        .termsOfService("https://yourdomain.com/terms")
+                        .contact(new Contact()
+                                .name("Your Name")
+                                .email("your.email@example.com")
+                                .url("https://github.com/yourusername/personal-website"))
+                        .license(new License()
+                                .name("Apache 2.0")
+                                .url("https://www.apache.org/licenses/LICENSE-2.0")))
+
+                // Security scheme for JWT Bearer Token (used in protected endpoints)
+                .components(new Components()
+                        .addSecuritySchemes(securitySchemeName,
+                                new SecurityScheme()
+                                        .name(securitySchemeName)
+                                        .type(SecurityScheme.Type.HTTP)
+                                        .scheme("bearer")
+                                        .bearerFormat("JWT")
+                                        .description("Enter JWT token in format: Bearer <token>")));
+
+                // Global security requirement (applied to all endpoints unless overridden)
+                //.addSecurityItem(new SecurityRequirement().addList(securitySchemeName));
+    }*/
+
+
+
+    //createProject requstDto :
+
+    ###
+    POST http://localhost:8080/api/projects
+    Content-Type: application/json
+    Authorization: Bearer {{token}}
+
+    {
+      "title": "Task Manager API",
+      "description": "RESTful API for managing tasks with JWT authentication",
+      "imageUrl": "https://example.com/images/task-api.png",
+      "projectUrl": "https://demo.example.com/task-api",
+      "githubUrl": "https://github.com/yourname/task-api",
+      "tags": ["Spring Boot", "JWT", "PostgreSQL"],
+      "featured": false
+    }
+
+
+
+    ###
+    POST http://localhost:8080/api/projects
+    Content-Type: application/json
+    Authorization: Bearer {{token}}
+
+    {
+      "title": "E-Commerce Platform",
+      "description": "Full stack e-commerce application with payment gateway",
+      "imageUrl": "https://example.com/images/ecommerce.png",
+      "projectUrl": "https://shop.example.com",
+      "githubUrl": "https://github.com/yourname/ecommerce",
+      "tags": ["Spring Boot", "React", "Stripe", "Docker"],
+      "featured": true
+    }
+
+
+
+
+
+    ###
+    POST http://localhost:8080/api/projects
+    Content-Type: application/json
+    Authorization: Bearer {{token}}
+
+    {
+      "title": "",
+      "description": "Invalid project because title is empty",
+      "imageUrl": "https://example.com/images/test.png",
+      "projectUrl": "https://example.com",
+      "githubUrl": "https://github.com/test",
+      "tags": ["Test"],
+      "featured": false
+    }
+
+
+
+
+    ###
+    POST http://localhost:8080/api/projects
+    Content-Type: application/json
+
+
+
+    {
+      "title": "Unauthorized Project",
+      "description": "This should fail because no token is provided",
+      "imageUrl": "https://example.com/images/unauth.png",
+      "projectUrl": "https://example.com",
+      "githubUrl": "https://github.com/test",
+      "tags": ["Security"],
+      "featured": false
+    }
+
